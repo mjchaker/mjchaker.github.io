@@ -25,15 +25,19 @@
    only; every color, font, radius and shadow comes from the shared design
    system stylesheet. Same 28px leading unit, 2px ruled seams, red spent as a
    mark with its one field moment at the poster close. */
+@view-transition { navigation: auto; }
 :root {
   --leading: 28px;
   --half: 14px;
   --edge: clamp(20px, 5vw, 72px);
   --measure: 58ch;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; text-wrap: pretty; }
+body { margin: 0; text-wrap: pretty; overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+section[id] { scroll-margin-top: 4.5rem; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
 .nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
 .nav a { white-space: nowrap; }
@@ -41,10 +45,12 @@ body { margin: 0; text-wrap: pretty; }
 @media (max-width: 480px) { .nav a:not(.nav-brand):not(.btn) { display: none; } }
 
 .skip-link {
-  position: absolute; left: -999px; top: 0; z-index: 100;
+  position: fixed; left: 1rem; top: 0.75rem; z-index: 100;
+  transform: translateY(-200%);
   background: var(--color-accent); color: var(--color-bg); padding: var(--space-2) var(--space-3);
+  transition: transform 0.15s ease;
 }
-.skip-link:focus { left: 0; }
+.skip-link:focus, .skip-link:focus-visible { transform: translateY(0); }
 
 /* — drawn structure: the 2px rule is the section seam — */
 .rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
@@ -133,7 +139,7 @@ footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <a class="nav-brand" href="/tutoring/">M.&nbsp;J.&nbsp;Chaker</a>
   <a href="/tutoring/">Tutoring</a>
   <a href="#rules" aria-current="location">The rules</a>

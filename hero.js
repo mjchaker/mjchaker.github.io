@@ -2,7 +2,8 @@
 // a scrambling "currently" line, and count-up stats. Loaded on index only.
 (() => {
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduceMotion = motionQuery.matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /* ============================================================
@@ -148,11 +149,22 @@
       else if (!want && running) { running = false; cancelAnimationFrame(rafId); }
     }
 
+    const hero = canvas.closest('.hero');
+    const switchBtn = document.getElementById('orbital-switch');
+
     readColors();
     resize();
     draw(performance.now());
-    window.addEventListener('resize', () => { resize(); if (!running) draw(performance.now()); });
+    const onResize = () => { resize(); if (!running) draw(performance.now()); };
+    window.addEventListener('resize', onResize, { passive: true });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(onResize);
+      if (hero) ro.observe(hero);
+      if (visual) ro.observe(visual);
+    }
+    document.fonts?.ready.then(onResize);
     window.addEventListener('pointermove', (e) => {
+      if (!inView || document.hidden || reduceMotion) return;
       pointerYaw = (e.clientX / window.innerWidth - 0.5) * 0.9;
       targetTilt = 0.35 + (e.clientY / window.innerHeight - 0.5) * 0.6;
     }, { passive: true });
@@ -160,8 +172,12 @@
       .observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }).observe(canvas);
     document.addEventListener('visibilitychange', update);
-    // The hero visual slides in on reveal; re-centre once it settles.
-    setTimeout(() => { resize(); if (!running) draw(performance.now()); }, 800);
+    motionQuery.addEventListener('change', (e) => {
+      reduceMotion = e.matches;
+      update();
+      if (!running) draw(performance.now());
+    });
+    switchBtn?.addEventListener('click', () => next());
     update();
 
     return { next, current: () => ORBITALS[idx].id };
@@ -822,23 +838,57 @@
       if (forms) forms.forEach((f) => run(f));
     }
 
+    let draft = '';
+    const COMPLETIONS = [
+      'help', 'whoami', 'projects', 'describe', 'skills', 'music',
+      'hire-mj', 'theme', 'party!', 'orbital', 'next-orbital', 'clear', 'exit',
+      'define', 'lambda', 'let', 'map', 'filter', 'reduce', 'iota', 'fact', 'square',
+    ];
+
     replForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const src = input.value;
       input.value = '';
+      draft = '';
       submit(src);
     });
     input.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowUp' && hIdx > 0) {
+      if (e.key === 'ArrowUp') {
         e.preventDefault();
-        input.value = history[--hIdx];
+        if (hIdx === history.length) draft = input.value;
+        if (hIdx > 0) input.value = history[--hIdx];
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        hIdx = Math.min(history.length, hIdx + 1);
-        input.value = history[hIdx] ?? '';
+        if (hIdx < history.length) {
+          hIdx = Math.min(history.length, hIdx + 1);
+          input.value = hIdx === history.length ? draft : history[hIdx];
+        }
       } else if (e.key === 'l' && e.ctrlKey) {
         e.preventDefault();
         out.replaceChildren();
+      } else if (
+        (e.key === 'Escape' && (pending || input.value)) ||
+        (e.key.toLowerCase() === 'c' && e.ctrlKey && !window.getSelection()?.toString())
+      ) {
+        e.preventDefault();
+        if (pending) {
+          pending = '';
+          prompt.textContent = 'λ>';
+          line(';Cancelled multiline expression', 'ln-meta');
+        }
+        input.value = '';
+        draft = '';
+      } else if (e.key === 'Tab') {
+        const val = input.value;
+        const m = val.match(/(^|[\s(])([a-zA-Z0-9_!?\->]+)$/);
+        if (m) {
+          const prefix = m[2];
+          const matches = COMPLETIONS.filter((c) => c.startsWith(prefix) && c !== prefix);
+          if (matches.length === 1) {
+            e.preventDefault();
+            input.value = `${val.slice(0, val.length - prefix.length)}${matches[0]}`;
+          }
+        }
       }
     });
     document.getElementById('repl').addEventListener('click', () => {
