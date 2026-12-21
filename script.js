@@ -174,7 +174,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 // Cursor spotlight on cards (pointer devices with hover only).
 if (hoverQuery.matches) {
-  document.querySelectorAll('.card, .post-card').forEach((card) => {
+  document.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -205,7 +205,7 @@ const copyEmailBtn = document.getElementById('copy-email');
 if (copyEmailBtn) {
   let copyTimer;
   copyEmailBtn.addEventListener('click', async () => {
-    const email = copyEmailBtn.dataset.copy || 'mjchaker19@gmail.com';
+    const email = copyEmailBtn.dataset.copy || 'mjchaker@proton.me';
     let ok = false;
     try {
       await navigator.clipboard.writeText(email);
