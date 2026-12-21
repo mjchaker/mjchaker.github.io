@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mohamad Jad Chaker (MJ) — Computer Programmer &amp; Musician</title>
-  <meta name="description" content="Mohamad Jad Chaker (MJ) is a computer programmer focused on systems, low-level computing, and developer tooling — and an independent artist. Explore projects, listen to music, and get in touch." />
+  <meta name="description" content="Mohamad Jad Chaker (MJ) is a computer programmer focused on systems, low-level computing, and developer tooling. Explore projects and get in touch." />
   <link rel="canonical" href="https://mjchaker.github.io/" />
 
   <!-- Open Graph / social sharing -->
   <meta property="og:title" content="Mohamad Jad Chaker (MJ) — Computer Programmer &amp; Musician" />
-  <meta property="og:description" content="Software projects, original music, and a builder's mindset." />
+  <meta property="og:description" content="Software projects, systems engineering, and a builder's mindset." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mjchaker.github.io/" />
   <meta property="og:image" content="https://mjchaker.github.io/assets/images/profile.jpeg" />
@@ -35,12 +35,6 @@
       } catch (e) {}
     })();
   </script>
-  <script type="speculationrules">
-    {
-      "prefetch": [{ "where": { "href_matches": "/blog/*" }, "eagerness": "moderate" }],
-      "prerender": [{ "where": { "href_matches": "/blog/*" }, "eagerness": "moderate" }]
-    }
-  </script>
 
   <!-- Google Analytics (carried over from previous site) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CHTQYN51R"></script>
@@ -55,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261215" />
+  <link rel="stylesheet" href="styles.css?v=20261221" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,8 +63,6 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
@@ -91,9 +83,6 @@
     <ul class="mobile-nav-list">
       <li><a href="#about">About <span aria-hidden="true">→</span></a></li>
       <li><a href="#projects">Projects <span aria-hidden="true">→</span></a></li>
-      <li><a href="#music">Music <span aria-hidden="true">→</span></a></li>
-      <li><a href="#writing">Writing <span aria-hidden="true">→</span></a></li>
-      <li><a href="/blog/">All blog posts <span aria-hidden="true">→</span></a></li>
       <li><a href="#contact">Contact <span aria-hidden="true">→</span></a></li>
     </ul>
   </nav>
@@ -114,7 +103,6 @@
         <p class="now-line" aria-hidden="true"><span class="now-label">currently</span> <span id="now-text">porting compilers to new silicon</span><span class="now-caret"></span></p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">View my work</a>
-          <a class="btn btn-ghost" href="#music">Listen to my music</a>
           <a class="btn btn-ghost" href="assets/documents/MohamadChakerCV.pdf">Résumé</a>
         </div>
         <ul class="social-row" aria-label="Social profiles">
@@ -144,7 +132,7 @@
             </a>
           </li>
           <li>
-            <a class="social-link" href="mailto:mjchaker19@gmail.com" aria-label="Email">
+            <a class="social-link" href="mailto:mjchaker@proton.me" aria-label="Email">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7L22 7"/></svg>
             </a>
           </li>
@@ -164,12 +152,6 @@
             <input id="repl-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Scheme expression" placeholder="(help)" />
           </form>
         </div>
-        <a class="eq-card" href="https://open.spotify.com/track/7sBGzmAi292e7G5EvfY9s9" target="_blank" rel="noopener">
-          <div class="eq" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <p>now playing: <em>The Light</em> — my latest single <span aria-hidden="true">↗</span></p>
-        </a>
         <p class="orbital-caption">
           <span>Behind this card: hydrogen <button type="button" class="orbital-switch" id="orbital-switch" title="Click to cycle orbital"><span id="orbital-name">3d<sub>z²</sub></span></button>, |ψ|² live.</span>
           <a href="https://mjchaker.github.io/quantum-orbitals/" target="_blank" rel="noopener">Explore in 3D&nbsp;→</a>
@@ -190,10 +172,6 @@
       <div class="stat">
         <p class="stat-figure"><span class="stat-num gradient-text" data-count="6">6</span></p>
         <p>languages I work in. C is home; Lisp is the fun part.</p>
-      </div>
-      <div class="stat">
-        <p class="stat-figure"><span class="stat-num gradient-text" data-count="1">1</span></p>
-        <p>new single out now — <a href="#music">“The Light”</a></p>
       </div>
     </section>
 
@@ -389,68 +367,18 @@
       </div>
     </section>
 
-    <!-- ============ MUSIC ============ -->
-    <section id="music" class="section container">
-      <div class="section-head reveal">
-        <p class="kicker">03 — Music</p>
-        <h2>Things I've made you can hear</h2>
-        <p class="section-sub">Writing, producing, and mixing — the other half of the craft.</p>
-      </div>
-      <div class="music-grid">
-        <article class="music-embed reveal">
-          <h3>Latest single — “The Light” on Spotify</h3>
-          <iframe title="Spotify player for The Light by Mohamad Jad Chaker" src="https://open.spotify.com/embed/track/7sBGzmAi292e7G5EvfY9s9?utm_source=generator&amp;si=13f36b537fb7429e" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </article>
-        <article class="music-embed reveal">
-          <h3>Latest single — “The Light” on Apple Music</h3>
-          <iframe title="Apple Music player for The Light by Mohamad Jad Chaker" src="https://embed.music.apple.com/ca/album/the-light/6789009591?i=6789009592" width="100%" height="352" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </article>
-      </div>
-      <div class="music-links reveal">
-        <a class="btn btn-ghost" href="https://open.spotify.com/artist/4V2A65rOlzR60eLXWlvV8B" target="_blank" rel="noopener">Spotify</a>
-        <a class="btn btn-ghost" href="https://music.apple.com/ca/artist/mohamad-jad-chaker/1824209663" target="_blank" rel="noopener">Apple Music</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@mjchaker" target="_blank" rel="noopener">YouTube</a>
-      </div>
-    </section>
-
-    <!-- ============ WRITING ============ -->
-    <section id="writing" class="section container">
-      <div class="section-head reveal">
-        <p class="kicker">04 — Writing</p>
-        <h2>From the blog</h2>
-        <p class="section-sub">Notes on physics, software, and whatever else I'm thinking about. <a href="/blog/">All posts →</a></p>
-      </div>
-      <div class="post-list reveal">
-        <a class="post-card" href="/blog/2025/09/20/comet/">
-          <h3>Comet</h3>
-          <p class="post-meta">September 20, 2025</p>
-          <p>Introducing Comet, a web browser that integrates large language models to make learning more convenient.</p>
-        </a>
-        <a class="post-card" href="/blog/2025/08/21/quantum-centennial/">
-          <h3>The International Year of Quantum Science: 100 Years Since Heisenberg</h3>
-          <p class="post-meta">August 21, 2025</p>
-          <p>Exploring the quantum breakthroughs of 2025 as we celebrate the centennial of Werner Heisenberg's revolutionary quantum mechanics framework.</p>
-        </a>
-        <a class="post-card" href="/blog/2025/06/19/quantum-mechanics-introduction/">
-          <h3>Introduction to Quantum Mechanics</h3>
-          <p class="post-meta">June 19, 2025</p>
-          <p>A beginner-friendly introduction to the fascinating world of quantum mechanics and its fundamental principles.</p>
-        </a>
-      </div>
-    </section>
-
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container">
       <div class="contact-panel reveal">
-        <p class="kicker">05 — Contact</p>
+        <p class="kicker">03 — Contact</p>
         <h2>Let's build something together.</h2>
         <p class="section-sub">
           I'm open to software engineering roles — Greater Toronto Area or remote —
-          and to collaborations of all kinds, engineering or music. The fastest way to reach me:
+          and to collaborations of all kinds. The fastest way to reach me:
         </p>
         <div class="contact-actions">
-          <a class="btn btn-primary btn-lg" href="mailto:mjchaker19@gmail.com">mjchaker19@gmail.com</a>
-          <button id="copy-email" class="btn btn-ghost btn-lg copy-btn" type="button" data-copy="mjchaker19@gmail.com">
+          <a class="btn btn-primary btn-lg" href="mailto:mjchaker@proton.me">mjchaker@proton.me</a>
+          <button id="copy-email" class="btn btn-ghost btn-lg copy-btn" type="button" data-copy="mjchaker@proton.me">
             <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
             <span class="copy-label">Copy email</span>
@@ -494,7 +422,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261215" defer></script>
-  <script src="hero.js?v=20261215" defer></script>
+  <script src="script.js?v=20261221" defer></script>
+  <script src="hero.js?v=20261221" defer></script>
 </body>
 </html>

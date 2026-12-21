@@ -739,8 +739,7 @@
       return PROJECTS[key];
     });
     def('skills', () => list(...['c', 'python', 'scheme', 'java', 'swift', 'c++', 'dsp', 'logic-pro'].map(sym)));
-    def('music', () => { scrollToSection('music'); return '“The Light” — out now on Spotify and Apple Music.'; });
-    def('hire-mj', () => { scrollToSection('contact'); return 'Excellent choice. mjchaker19@gmail.com'; });
+    def('hire-mj', () => { scrollToSection('contact'); return 'Excellent choice. mjchaker@proton.me'; });
     def('theme', (t) => {
       const name = t instanceof Sym ? t.name : t;
       if (name !== 'light' && name !== 'dark') throw new SchemeError("Try (theme 'light) or (theme 'dark)");
@@ -840,7 +839,7 @@
 
     let draft = '';
     const COMPLETIONS = [
-      'help', 'whoami', 'projects', 'describe', 'skills', 'music',
+      'help', 'whoami', 'projects', 'describe', 'skills',
       'hire-mj', 'theme', 'party!', 'orbital', 'next-orbital', 'clear', 'exit',
       'define', 'lambda', 'let', 'map', 'filter', 'reduce', 'iota', 'fact', 'square',
     ];
@@ -999,7 +998,7 @@
   console.log(
     '%cMJ%c\nReading the source? Good — that’s exactly who I like working with.\n'
     + 'Everything here is hand-written: no framework, no build step. The REPL up top is a real (small) Scheme.\n'
-    + 'Say hi: mjchaker19@gmail.com',
+    + 'Say hi: mjchaker@proton.me',
     'font: 800 42px Inter, system-ui, sans-serif; background: linear-gradient(120deg, #7c6cff, #21d4b4); -webkit-background-clip: text; color: transparent;',
     'font: 500 13px ui-monospace, monospace; color: inherit;'
   );
