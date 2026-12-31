@@ -112,6 +112,11 @@
             </a>
           </li>
           <li>
+            <a class="social-link" href="https://www.youtube.com/@mjchaker" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 4.5h16A3 3 0 0 1 23 7.500v9a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM9.750 8.500v7l6-3.500z"/></svg>
+            </a>
+          </li>
+          <li>
             <a class="social-link" href="https://bsky.app/profile/mjchaker.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
             </a>
@@ -166,7 +171,7 @@
         <p>upstream tests passing on my native Apple Silicon port of MIT Scheme</p>
       </div>
       <div class="stat">
-        <p class="stat-figure"><span class="stat-num gradient-text" data-count="8">8</span></p>
+        <p class="stat-figure"><span class="stat-num gradient-text" data-count="6">6</span></p>
         <p>shipped projects below — from compilers to Minecraft agents</p>
       </div>
       <div class="stat">
@@ -187,10 +192,11 @@
             I learned computing from the bottom up — memory layout, pointers, evaluators, the
             machine underneath the framework. That's why a new stack takes me days rather than
             months: modern frameworks are abstractions, and I already understand what they
-            abstract over. My core language is C, written by hand and understood deeply, alongside
-            Python, Scheme, Java, Swift, and C++. I studied mathematical physics at the University
-            of Waterloo — through honours mathematics coursework — and, concurrently, study
-            software engineering at Ontario Tech University.
+            abstract over. My core language is C, alongside
+            Python, Scheme, Java, Swift, and C++. I took courses toward a mathematical physics degree
+            at the University of Waterloo from 2020 to 2024 and did not complete it. I started
+            software engineering at Ontario Tech University in 2025, and my enrolment is currently
+            inactive.
           </p>
           <p class="pull-quote">
             Every abstraction I use, I can open. That's the difference between someone who
@@ -203,6 +209,10 @@
             discipline to every codebase I touch.
           </p>
           <p>
+            I also run a <a href="https://www.youtube.com/@mjchaker" target="_blank" rel="noopener">YouTube channel</a>
+            where I explain Anthropic's papers and announcements from the original sources.
+          </p>
+          <p>
             I'm open to opportunities of all kinds — internships, roles, collaborations,
             engineering or music. If you're building something interesting,
             <a href="#contact">let's talk</a>.
@@ -213,7 +223,7 @@
           <ul class="chips" aria-label="Skills">
             <li>C</li><li>Python</li><li>Scheme / Lisp</li><li>Java</li><li>Swift</li><li>C++</li>
             <li>Shell scripting</li><li>Linux</li><li>Docker</li><li>Git</li>
-            <li>Model Context Protocol</li><li>LLM tool-calling</li>
+            <li>Anthropic API</li><li>LLM tool-calling</li><li>Claude Code</li>
             <li>Digital signal processing</li><li>Audio production</li>
             <li>Logic Pro</li><li>FabFilter suite</li>
           </ul>
@@ -222,7 +232,7 @@
             <li>Bottom-up understanding, from memory layout to the framework on top</li>
             <li>Equipped to build and publish apps on Apple platforms — Xcode on Apple Silicon</li>
             <li>New stacks in days, not months — they abstract over things I've built by hand</li>
-            <li>I don't ship code I can't explain line by line</li>
+            <li>Recent projects built with Claude Code, and the commit history shows it</li>
             <li>Leverage for others: tools built so people never have to think about the machine</li>
           </ul>
         </aside>
@@ -237,37 +247,6 @@
         <p class="section-sub">A few things I've built and contributed to. More on <a href="https://github.com/mjchaker" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
       <div class="card-grid">
-        <article class="card reveal">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">🧠</span>
-            <span class="card-tag">Flagship</span>
-          </div>
-          <h3>Scheme Interpreter in C</h3>
-          <p>
-            A working Lisp in hand-written C, in the SICP tradition: reader and tokenizer, an
-            eval/apply core, and frame-chained lexical environments where closures capture their
-            defining frame — parsing, symbol interning, recursive evaluation, and manual memory
-            ownership, with no runtime to catch mistakes.
-          </p>
-          <ul class="chips chips-sm"><li>C</li><li>Language implementation</li><li>SICP</li></ul>
-          <span class="card-note">Code available on request</span>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">🔌</span>
-            <span class="card-tag">AI agents</span>
-          </div>
-          <h3>Notion MCP Server</h3>
-          <p>
-            A Model Context Protocol server exposing Notion to LLM agents as callable tools —
-            protocol implementation, tool-schema design, third-party REST integration, and auth.
-            Built before Notion's official Claude integration existed.
-          </p>
-          <ul class="chips chips-sm"><li>Model Context Protocol</li><li>LLM tooling</li><li>REST APIs</li></ul>
-          <span class="card-note">Code available on request</span>
-        </article>
-
         <article class="card reveal">
           <div class="card-top">
             <span class="card-icon" aria-hidden="true">λ</span>
@@ -293,11 +272,30 @@
           <p>
             A Spigot plugin that puts Claude inside a Minecraft server: chat with /ask, or
             spawn a bot that runs an agentic tool-use loop — observing terrain, planning,
-            moving, and placing blocks until the build is done. World access is marshalled
-            onto the main thread so the server never blocks on the API.
+            moving, and placing blocks until the build is done. You can undo its last job, or
+            challenge the bot to a duel. World access is marshalled onto the main thread so
+            the server never blocks on the API.
           </p>
           <ul class="chips chips-sm"><li>Java</li><li>Anthropic API</li><li>Agents</li></ul>
           <a class="card-link" href="https://github.com/mjchaker/claudecraft" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">📰</span>
+            <span class="card-tag">Web &amp; Mac app</span>
+          </div>
+          <h3>HN River</h3>
+          <p>
+            A live Hacker News reader. New stories and comments appear within about a
+            minute, with keyword and score filters and full comment threads in the page.
+            It runs in the browser with no framework, and as a native Mac app.
+          </p>
+          <ul class="chips chips-sm"><li>JavaScript</li><li>Swift</li><li>REST APIs</li></ul>
+          <div class="card-links">
+            <a class="card-link" href="https://mjchaker.github.io/hn-river/" target="_blank" rel="noopener">Open it <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="https://github.com/mjchaker/hn-river" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+          </div>
         </article>
 
         <article class="card reveal">
@@ -336,34 +334,19 @@
 
         <article class="card reveal">
           <div class="card-top">
-            <span class="card-icon" aria-hidden="true">📱</span>
+            <span class="card-icon" aria-hidden="true">🎛️</span>
             <span class="card-tag">Side project</span>
           </div>
           <h3>Remote Control</h3>
           <p>
-            A native Swift app that turns an iPhone, iPad, or Mac into a remote for
-            smart-home devices, Apple TV, and HomeKit/Matter accessories — gesture-based
-            navigation, automatic keyboard detection for text entry, and power management,
-            all over Wi-Fi and Bluetooth with no extra hardware.
+            A native Swift app that controls the Mac it runs on: playback, volume,
+            brightness, sleep, and screen lock, from a gesture surface, the menu bar, or
+            keyboard shortcuts. Automated tests run on every change.
           </p>
-          <ul class="chips chips-sm"><li>Swift</li><li>HomeKit &amp; Matter</li><li>Bluetooth</li></ul>
+          <ul class="chips chips-sm"><li>Swift</li><li>macOS</li><li>CoreAudio</li></ul>
           <a class="card-link" href="https://github.com/mjchaker/remote-control" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card reveal">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">🐘</span>
-            <span class="card-tag">Open source</span>
-          </div>
-          <h3>Mastodon (fork)</h3>
-          <p>
-            Customizing and extending a production-grade federated social network — a
-            large Ruby on Rails + React/TypeScript codebase with real users, real scale,
-            and real constraints.
-          </p>
-          <ul class="chips chips-sm"><li>Rails</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li></ul>
-          <a class="card-link" href="https://github.com/mjchaker/mastodon" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
-        </article>
       </div>
     </section>
 
@@ -391,8 +374,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Mohamad Jad Chaker. Designed &amp; built by hand. <span class="konami-hint" title="you know what to do">↑↑↓↓←→←→BA</span></p>
+      <p>© <span id="year">2026</span> Mohamad Jad Chaker. <span class="konami-hint" title="you know what to do">↑↑↓↓←→←→BA</span></p>
       <ul class="social-row" aria-label="Social profiles">
+        <li>
+          <a class="social-link" href="https://www.youtube.com/@mjchaker" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 4.5h16A3 3 0 0 1 23 7.500v9a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM9.750 8.500v7l6-3.500z"/></svg>
+          </a>
+        </li>
         <li>
           <a class="social-link" href="https://bsky.app/profile/mjchaker.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
@@ -426,6 +414,6 @@
   </footer>
 
   <script src="script.js?v=20261221" defer></script>
-  <script src="hero.js?v=20261221" defer></script>
+  <script src="hero.js?v=20261231" defer></script>
 </body>
 </html>

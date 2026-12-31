@@ -544,14 +544,12 @@
   let global;
 
   const PROJECTS = {
-    'scheme-interpreter': 'A Lisp in hand-written C: reader, eval/apply core, closures over frame-chained environments, manual memory ownership.',
-    'notion-mcp': 'A Model Context Protocol server exposing Notion to LLM agents as tools — built before the official integration existed.',
     'mit-scheme-apple-silicon': 'Native port of MIT/GNU Scheme 12.1 to AArch64. The LIAR compiler emits ARM64 machine code; 96 of 97 upstream tests pass.',
-    claudecraft: 'Claude inside a Minecraft server: /ask, or spawn a bot that plans, moves, and places blocks in an agentic tool-use loop.',
+    claudecraft: 'Claude inside a Minecraft server: /ask, or spawn a bot that plans, moves, and places blocks in an agentic tool-use loop. Or fight it: /duel.',
+    'hn-river': 'A live Hacker News reader, in the browser and as a native Mac app.',
     'hydrogen-orbitals': 'Interactive 3D hydrogen orbitals in single-file WebGL, sampled from the exact |ψ|². The thing behind this card is its little sibling.',
     'rift-recap': 'Flask app pulling recent League of Legends matches from the Riot API.',
-    'remote-control': 'Native Swift remote for Apple TV and HomeKit/Matter accessories over Wi-Fi and Bluetooth.',
-    mastodon: 'Customizing a production Rails + React/TypeScript federated social network.',
+    'remote-control': 'Native Swift app that controls the Mac it runs on: playback, volume, brightness, sleep and screen lock.',
   };
 
   const HELP = `;; Things to try:
@@ -935,7 +933,6 @@
   if (nowText && !reduceMotion) {
     const PHRASES = [
       'porting compilers to new silicon',
-      'writing Lisps in C, by hand',
       'wiring LLMs into real tools',
       'mixing tracks in Logic Pro',
       'rendering |ψ|² in the browser',
