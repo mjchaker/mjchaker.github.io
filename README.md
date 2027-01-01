@@ -10,6 +10,7 @@ file skips Jekyll processing so files are served as-is).
 ## Structure
 
 - `index.html` — all content and structure
+- `mixing.html` — mixing and mastering services page; has its own styles and fonts
 - `styles.css` — theming (dark/light), layout, animations
 - `script.js` — theme toggle, scroll-reveal, scrollspy, mobile Popover nav,
   card spotlight, copy-email helper, and party mode (the Konami code)
